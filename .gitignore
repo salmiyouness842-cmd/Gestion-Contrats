@@ -1,0 +1,22 @@
+# Secrets : jamais dans le dépôt (sur Azure : paramètres de la Web App)
+.env
+serveur/.env
+
+# Données de l'application (contrats, fichiers déposés, comptes, réglages IA avec clé)
+serveur/donnees/
+
+# Paquets de déploiement générés (azure/donnees.zip contient tous les contrats)
+azure/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Divers
+*.log
+*.tmp
+Thumbs.db
+desktop.ini
+.vscode/

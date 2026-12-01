@@ -1,0 +1,381 @@
+/* Contrathèque — pont : les seuls éléments ajoutés à la maquette */
+
+/* écran de connexion : choix du compte (styles .who de la maquette) */
+#login [data-pont] .who{margin-bottom:10px}
+#login [data-pont] .who:last-child{margin-bottom:16px}
+#login [data-pont] .who button{min-width:0}
+
+/* types de contrat d'une famille (juridique / assurance) non ouverte à l'utilisateur */
+.pont-fam{display:none!important}
+
+/* chargement des contrats */
+#pontCharge{margin-top:18px;text-align:left}
+#pontCharge .pc-t{font-size:12px;color:#c9a68f;margin-bottom:7px}
+#pontCharge .pc-b{height:4px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
+#pontCharge .pc-b i{display:block;height:100%;width:0;background:#AE994E;transition:width .15s}
+
+/* les sélecteurs de rôle et de page sont des raccourcis de démonstration,
+   pas des contrôles de l'application connectée */
+#roles, #userBox{display:none!important}
+
+/* se déconnecter */
+.pont-sortie{margin-left:auto;flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:7px;
+  background:none;border:1px solid rgba(174,153,78,.35);color:var(--creme-2,#D9C7B4);cursor:pointer;padding:0}
+.pont-sortie:hover{background:rgba(255,255,255,.08);color:#fff}
+.pont-sortie .i{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* l'IA réfléchit : panneau posé sur la zone en cours de traitement */
+.pont-attente-hote{position:relative}
+.pont-reflexion{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;
+  padding:56px 24px 24px;text-align:center;background:rgba(255,255,255,.95);border-radius:inherit;min-height:160px;animation:pontApparait .2s ease}
+.pont-reflexion .pr-t{font-size:15px;color:var(--accent-text,#57253A)}
+.pont-reflexion .pr-e{font-size:13px;color:var(--text,#2B2622);min-height:20px}
+.pont-reflexion .pr-s{font-size:11.5px;color:var(--muted,#7a6f66)}
+.pr-rond{width:34px;height:34px;flex:none;border-radius:50%;border:3px solid var(--accent-sub,#E9D7DF);border-top-color:var(--accent,#57253A);animation:pontTourne .9s linear infinite}
+@keyframes pontTourne{to{transform:rotate(360deg)}}
+@keyframes pontApparait{from{opacity:0}to{opacity:1}}
+/* fiche de validation en attente de l'IA (carte « À traiter ») */
+.pont-fiche-cachee{display:none!important}
+.pont-fiche-attente{display:flex;gap:14px;align-items:center;margin-top:13px;padding:14px 16px;border:1px dashed var(--accent,#57253A);
+  border-radius:var(--r-md,10px);background:var(--accent-sub,#E9D7DF)}
+.pont-fiche-attente .pr-rond{width:26px;height:26px}
+.pont-fiche-attente b{display:block;font-size:13.5px;color:var(--accent-text,#57253A)}
+.pont-fiche-attente span{display:block;font-size:12.5px;line-height:18px;color:var(--text,#2B2622)}
+.pont-fiche-attente .lk{margin-top:4px;font-size:12px;cursor:pointer}
+/* assistant : trois points qui clignotent */
+.pont-reflechit{color:var(--muted,#7a6f66)}
+.pont-reflechit i{font-style:normal;animation:pontPoint 1.2s infinite}
+.pont-reflechit i:nth-child(2){animation-delay:.2s} .pont-reflechit i:nth-child(3){animation-delay:.4s}
+@keyframes pontPoint{0%,100%{opacity:.2}50%{opacity:1}}
+
+/* serveur injoignable */
+#pontHorsLigne{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:10060;background:#8F2D2D;color:#fff;
+  font-size:12.5px;padding:8px 14px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+
+/* Modèles contrat : état du fichier déposé, suppression */
+.pont-mc-info { font-size: 11.5px; margin-top: 2px; }
+.pont-mc-suppr { color: #A62F22; border-color: #E0B4AE; }
+.pont-mc-suppr.pont-mc-confirme { background: #A62F22; color: #fff; border-color: #A62F22; }
+
+#s16 [data-mcdl] { display: none !important; }
+#repBody td.rcq { display: none; }
+/* Pilotage : blocs de démonstration masqués (remplacés par le tableau de bord calculé) */
+[data-pont-cache] { display: none !important; }
+
+/* Contrats signés de l'utilisateur : pas de bouton général de dépôt, chaque contrat validé a le sien */
+body.r-ferme #sgNouveau, body.r-ferme #sgAjout, body.r-ferme #sgForm { display: none !important; }
+
+/* contrat supprimé par Mr.SOUSSI : retiré des contrats validés et signés */
+[data-pont-retire] { display: none !important; }
+
+/* Échéancier : sans filtres de durée ni bascule Calendrier/Liste ; le calendrier et la liste sont affichés ensemble */
+#horiz, #s4 .seg:has(> [data-view]) { display: none !important; }
+#s4 .pane[data-viewpane="cal"] { display: grid !important; }
+#s4 .pane[data-viewpane="lst"] { display: block !important; margin-top: 16px; }
+
+/* résumé de la fiche de validation */
+.pont-synthese{margin:10px 0 4px;padding:10px 12px;border-radius:8px;background:var(--surface-2,#f6f2ea);font-size:13px;line-height:20px}
+.pont-synthese .k{display:block;font-size:10.5px;letter-spacing:.06em;color:var(--text-3,#888);margin-bottom:3px}
+
+/* « Rédiger depuis un modèle » et « Rédaction de contrat guidée » : l'utilisateur a la main sur le contrat
+   généré comme Mr.SOUSSI (Modifier, Ajouter un article, Supprimer) ; Mr.SOUSSI voit ces changements */
+body.r-ferme #s2 #genBody [data-act]{display:flex!important}
+body.r-ferme #s2 #genBody [data-edit], body.r-ferme #s2 #trameBody [data-edit],
+body.r-ferme #s2 #genBody [data-add], body.r-ferme #s2 #trameBody [data-add],
+body.r-ferme #s2 #genBody [data-del], body.r-ferme #s2 #trameBody [data-del]{display:inline-flex!important}
+
+/* « Lancer l'analyse » : analyse approfondie de l'IA, en tête du mode (ajoutée en fin de #s2Zone, remontée par order) */
+#s2Zone{display:flex;flex-direction:column}
+#s2Zone > .pont-analyse{order:-2;margin-bottom:16px;min-height:150px}
+#s2Zone:not(:has(> #a1.on)) > #pontAnalyse-a1,
+#s2Zone:not(:has(> #a2.on)) > #pontAnalyse-a2,
+#s2Zone:not(:has(> #a3.on)) > #pontAnalyse-a3{display:none}
+.pont-analyse .chd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.pont-analyse .pa-meta{font-size:12px}
+.pont-analyse .pa-vide{font-size:13px;color:var(--muted,#7a6f66);min-height:90px}
+.pont-analyse .pa-r + .pa-r{margin-top:18px;padding-top:16px;border-top:1px solid var(--line,#e6e0da)}
+.pont-analyse h4{margin:0 0 8px;font-size:14px;color:var(--accent-text,#57253A)}
+.pont-analyse .pa-n{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--accent-sub,#f3e8ec);font-size:11.5px;text-align:center}
+.pont-analyse p{margin:0 0 8px;font-size:13.5px;line-height:21px;color:var(--text,#2B2622)}
+.pont-analyse ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.pont-analyse li{padding:10px 12px;border:1px solid var(--line,#e6e0da);border-radius:var(--r-md,8px);background:var(--surface,#fff)}
+.pont-analyse .pa-it{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:13.5px}
+.pont-analyse .pa-reco{margin-top:4px;padding:8px 10px;border-radius:var(--r-md,8px);background:var(--sunken,#f6f3f0)}
+.pont-analyse .pa-reco > b{display:block;font-size:12px;margin-bottom:2px}
+.pont-analyse .pa-reco p:last-child, .pont-analyse li > p:last-child{margin-bottom:0}
+.pont-analyse .pa-tag{flex:none;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:600;text-transform:capitalize}
+.pont-analyse .pa-cr{background:var(--crit-sub,#fbe3e1);color:var(--crit-text,#9b2c22)}
+.pont-analyse .pa-wa{background:var(--warn-sub,#fdf0d8);color:var(--warn-text,#8a5a00)}
+.pont-analyse .pa-ok{background:var(--ok-sub,#e3f2e6);color:var(--ok-text,#2c6b3a)}
+.pont-analyse .pa-titre{padding:20px 20px 14px;border-bottom:1px solid var(--line,#e6e0da);border-top:4px solid var(--accent,#57253A);border-radius:var(--r-lg,12px) var(--r-lg,12px) 0 0}
+.pont-analyse .pa-titre h2{margin:0;font-size:26px;line-height:32px;font-weight:700;color:var(--accent-text,#57253A)}
+.pont-analyse .pa-sous{margin-top:4px;font-size:13.5px;font-weight:600;color:var(--text,#2B2622)}
+.pont-analyse .pa-sous .pa-meta{font-weight:400}
+
+/* correcteur du contrat d'un partenaire : dans le rapport d'analyse, après Écarts critiques, Points
+   d'attention et Conforme, avant le contrat régénéré et l'envoi (bloc ajouté en fin de #rapZone) */
+#rapZone{display:flex;flex-direction:column}
+#rapZone > #pontCorrecteur{order:1;margin-top:14px;margin-bottom:0}
+#rapZone > #rapContrat, #rapZone > #rapContrat ~ :not(#pontCorrecteur){order:2}
+#pontCorrecteur [data-cc-valider]{display:none}
+.pont-correcteur .pc-liste{display:flex;flex-direction:column;gap:12px}
+.pont-correcteur .pc-cl{padding:12px 14px;border:1px solid var(--line,#e6e0da);border-left:4px solid var(--line,#e6e0da);border-radius:var(--r-md,8px);background:var(--surface,#fff)}
+.pont-correcteur .pc-cl[data-statut="corriger"]{border-left-color:var(--crit-text,#9b2c22)}
+.pont-correcteur .pc-cl[data-statut="reformuler"]{border-left-color:var(--warn-text,#8a5a00)}
+.pont-correcteur .pc-cl[data-statut="manquante"]{border-left-color:var(--info-text,#2b5d8a)}
+.pont-correcteur .pc-cl[data-statut="conforme"]{border-left-color:var(--ok-text,#2c6b3a)}
+.pont-correcteur .pc-h{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-bottom:8px;font-size:13.5px}
+.pont-correcteur .pc-regle{display:inline-block;padding:0 6px;border-radius:6px;background:var(--sunken,#f6f3f0);font-size:10.5px;letter-spacing:.03em;color:var(--muted,#7a6f66)}
+.pont-correcteur .pc-regles{gap:4px}
+.pont-correcteur .pc-regles li{padding:4px 0;border:0;background:none;font-size:12.5px;line-height:18px}
+.pont-correcteur .pc-bloc{margin-bottom:8px}
+.pont-correcteur .pc-lab{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#7a6f66);margin-bottom:3px}
+.pont-correcteur .pc-orig{padding:8px 10px;border-radius:var(--r-md,8px);background:var(--sunken,#f6f3f0)}
+.pont-correcteur .pc-propt, .pont-correcteur .pc-final-v{padding:8px 10px;border-radius:var(--r-md,8px);background:var(--ok-sub,#e3f2e6)}
+.pont-correcteur .pc-just{font-size:12.5px;line-height:18px;margin:6px 0 10px;color:var(--text,#2B2622)}
+.pont-correcteur .pc-edit textarea{width:100%;box-sizing:border-box;font:inherit;font-size:13.5px;line-height:21px;padding:8px 10px;resize:vertical}
+.pont-correcteur .pc-edit{margin-bottom:10px}
+.pont-correcteur .pc-conforme{background:var(--ok-sub,#e3f2e6);color:var(--ok-text,#2c6b3a)}
+.pont-correcteur .pc-corriger{background:var(--crit-sub,#fbe3e1);color:var(--crit-text,#9b2c22)}
+.pont-correcteur .pc-reformuler{background:var(--warn-sub,#fdf0d8);color:var(--warn-text,#8a5a00)}
+.pont-correcteur .pc-manquante{background:var(--info-sub,#e3eef8);color:var(--info-text,#2b5d8a)}
+.pont-correcteur .pc-decision{margin-left:auto}
+.pont-correcteur .pc-d-accepte, .pont-correcteur .pc-d-modifie{background:var(--ok-sub,#e3f2e6);color:var(--ok-text,#2c6b3a)}
+.pont-correcteur .pc-d-rejete{background:var(--sunken,#f6f3f0);color:var(--muted,#7a6f66)}
+.pont-correcteur .pc-cl:not([data-etat="attente"]) [data-cc-acc], .pont-correcteur .pc-cl:not([data-etat="attente"]) [data-cc-rej]{opacity:.55}
+.pont-correcteur .pc-fin{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--line,#e6e0da);font-size:13px}
+
+/* Créer contrat : les trois modes en escalier, une ligne chacun, colonnes de largeur égale :
+   1 en haut à gauche, 2 au milieu, 3 à droite ; empilés pleine largeur sur un écran étroit */
+#s2 > .g3{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;row-gap:24px;padding-bottom:56px;align-items:stretch;
+  max-width:calc((100vh - 404px) * 16 / 3 + 48px)}   /* écran peu haut : cartes un peu moins larges pour tout voir sans défiler */
+#s2 > .g3 > .card{display:flex;flex-direction:column;min-width:0}
+#s2 > .g3 > .card > .cbd{flex:1;display:flex;flex-direction:column}
+#s2 > .g3 > .card > .cbd > p{flex:1}
+#s2 > .g3 > .card:nth-child(1){grid-column:1;grid-row:1;--dy:0px}
+#s2 > .g3 > .card:nth-child(2){grid-column:2;grid-row:1;--dy:28px}
+#s2 > .g3 > .card:nth-child(3){grid-column:3;grid-row:1;--dy:56px}
+/* escalier du dessin de l'utilisateur : chaque case commence sous la précédente,
+   décalée vers la droite en restant à cheval sur elle (environ 40 % de recouvrement en largeur) */
+@media (max-width: 1000px){
+  #s2 > .g3{grid-template-columns:minmax(0,1fr);row-gap:16px;padding-bottom:0;max-width:none}
+  #s2 > .g3 > .card:nth-child(n){grid-column:1;grid-row:auto;margin-top:0;--dy:0px}
+}
+
+/* chez Mr.SOUSSI : articles modifiés par l'utilisateur dans un contrat généré */
+.pont-modifs{margin:10px 0;padding:9px 12px;border:1px solid var(--warn-text,#8a5a00);border-left-width:4px;border-radius:var(--r-md,8px);background:var(--warn-sub,#fdf0d8);font-size:12.5px;line-height:18px;color:var(--text,#2B2622)}
+.pont-modifs b{color:var(--warn-text,#8a5a00)}
+.pont-art-util{border-left:4px solid var(--warn-text,#8a5a00)!important}
+.pont-tag-util{background:var(--warn-sub,#fdf0d8);color:var(--warn-text,#8a5a00)}
+.pont-avant{margin-top:9px;font-size:12.5px}
+.pont-avant summary{cursor:pointer;color:var(--accent-text,#57253A);font-weight:600}
+.pont-avant p{margin:6px 0 0;padding:8px 10px;border-radius:var(--r-md,8px);background:var(--sunken,#f6f3f0);font-size:13px;line-height:21px;color:var(--muted,#7a6f66)}
+
+/* « Contrat généré — N articles » : grand titre bien visible au-dessus du contrat (modèle, guidée, partenaire) */
+#genTitre, #trameTitre, #rapContratTitre{font-size:32px!important;line-height:1.2!important;font-weight:700!important;letter-spacing:-.01em;color:var(--accent-text,#57253A)}
+.card > .chd:has(#genTitre), .card > .chd:has(#trameTitre), .card > .chd:has(#rapContratTitre){
+  border-top:5px solid var(--accent,#57253A);background:var(--accent-sub,#f3e8ec);padding-top:18px;padding-bottom:16px;
+  border-radius:var(--r-lg,12px) var(--r-lg,12px) 0 0}
+@media (max-width: 1000px){ #genTitre, #trameTitre, #rapContratTitre{font-size:26px!important} }
+.card > .chd:has(#genTitre), .card > .chd:has(#trameTitre), .card > .chd:has(#rapContratTitre){flex-direction:column;align-items:flex-start;gap:6px}
+.pont-supprimes{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px dashed var(--crit-text,#9b2c22);border-radius:var(--r-md,8px);background:var(--crit-sub,#fbe3e1)}
+.pont-supprimes .pont-avant{margin-top:0}
+
+/* contrat corrigé complet (mode partenaire) */
+.pont-correcteur .pf-contrat{margin-top:18px;padding:16px 18px;border:2px solid var(--accent,#57253A);border-radius:var(--r-lg,12px);background:var(--surface,#fff)}
+.pont-correcteur .pf-tete h2{margin:0;font-size:24px;line-height:30px;font-weight:700;color:var(--accent-text,#57253A)}
+.pont-correcteur .pf-sous{margin:4px 0 12px;font-size:13px;color:var(--muted,#7a6f66)}
+.pont-correcteur .pf-bloc{padding:10px 12px;margin:10px 0;border-radius:var(--r-md,8px);background:var(--sunken,#f6f3f0)}
+.pont-correcteur .pf-bloc p, .pont-correcteur .pf-txt p{font-family:Georgia,'Times New Roman',serif;font-size:14px;line-height:23px}
+.pont-correcteur .pf-liste{display:flex;flex-direction:column;gap:10px}
+.pont-correcteur .pf-art{padding:10px 12px;border:1px solid var(--line,#e6e0da);border-radius:var(--r-md,8px)}
+.pont-correcteur .pf-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.pont-correcteur .pf-h h4{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:14.5px;color:var(--text,#2B2622)}
+.pont-correcteur .pf-src{margin-left:auto;background:var(--sunken,#f6f3f0);color:var(--muted,#7a6f66)}
+.pont-correcteur .pf-art[data-lib*="utilisateur"] .pf-src{background:var(--warn-sub,#fdf0d8);color:var(--warn-text,#8a5a00)}
+.pont-correcteur .pf-art[data-lib*="IA"] .pf-src, .pont-correcteur .pf-art[data-lib*="Écart"] .pf-src{background:var(--ok-sub,#e3f2e6);color:var(--ok-text,#2c6b3a)}
+.pont-correcteur .pf-edit textarea{width:100%;box-sizing:border-box;font:inherit;font-size:13.5px;line-height:21px;padding:8px 10px;resize:vertical}
+.pont-correcteur .pf-sg{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:13px}
+.pont-tag-corr{background:var(--ok-sub,#e3f2e6);color:var(--ok-text,#2c6b3a)}
+.pont-tag-part{background:var(--sunken,#f6f3f0);color:var(--muted,#7a6f66)}
+
+/* mode partenaire : seul le contrat corrigé complet est affiché (la liste clause par clause, qui sert
+   à le construire, reste dans la page mais cachée) */
+#pontCorrecteur:has(.pf-zone) > .pa-titre, #pontCorrecteur > .cbd > :not(.pf-zone){display:none!important}
+#pontCorrecteur:has(.pf-zone) > .cbd{padding-top:0}
+#pontCorrecteur .pf-contrat{margin-top:0}
+.pont-corr-recu{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pont-corr-recu b{color:var(--accent-text,#57253A);font-size:13.5px}
+.pont-correcteur .pf-act{gap:7px;flex-wrap:wrap}
+.pont-correcteur .pf-edit input{width:100%;box-sizing:border-box;font:inherit;font-size:13.5px;font-weight:600;padding:7px 10px;margin-bottom:6px}
+.pont-correcteur .pf-confirmer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0;padding:8px 10px;border-radius:var(--r-md,8px);background:var(--crit-sub,#fbe3e1);font-size:13px;color:var(--crit-text,#9b2c22)}
+.pont-correcteur .pf-art[data-lib^="Ajouté"] .pf-src{background:var(--info-sub,#e3eef8);color:var(--info-text,#2b5d8a)}
+
+/* chez Mr.SOUSSI, contrat créé « à partir d'un partenaire » : seulement le contrat corrigé complet
+   (bouton « Voir le contrat complet »), la discussion et les boutons de décision */
+.pont-carte-corrigee > .cbd{display:flex;flex-direction:column}
+.pont-carte-corrigee [data-artbox], .pont-carte-corrigee .fsy, .pont-carte-corrigee [data-pont-fiche-attente],
+.pont-carte-corrigee [data-pont-voir-corrige]{display:none!important}
+.pont-carte-corrigee > .cbd > .ctcomplet{order:1}
+.pont-carte-corrigee > .cbd > .chat{order:2;margin-top:14px}
+.pont-carte-corrigee > .cbd > .row:not(:first-child){order:3}
+/* éditeur de Mr.SOUSSI sur un contrat partenaire : les articles du modèle remplacés par le contrat corrigé ne sont pas proposés */
+.pont-carte-corrigee .jcorr .col > div:has([data-jres]){display:none}
+
+/* Contrats traités (Mr.SOUSSI) : plus de tableau des types de contrat par pôle en bas de page */
+#ctCarto, [data-carto]{display:none!important}
+
+/* plus de transfert de contrat entre collègues */
+[data-share], #ceBody tr.shp{display:none!important}
+/* Créer contrat : un type qui n'existe plus n'est pas proposé */
+#a1 .srcopt[data-pont-cache]{display:none!important}
+
+/* date d'échéance (fin du contrat) fixée par Mr.SOUSSI sur chaque contrat reçu */
+.pont-echbox{margin-top:12px;border:1px solid var(--warn,#c9a227);background:var(--warn-sub,#fdf6e3);border-radius:var(--r-md,8px);padding:10px 14px}
+.pont-echbox .pe-l{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}
+.pont-echbox .pe-l .i{color:var(--warn-text,#8a6a00)}
+.pont-echbox input[type=date]{font:inherit;font-size:13px;color:var(--text);background:var(--surface);border:1px solid var(--control,#ccc);border-radius:var(--r-sm,6px);padding:4px 8px}
+.pont-echbox .pe-d{font-size:12px;line-height:18px;margin-top:6px}
+
+/* 2026-11-10 : sous-titre « Direction Juridique & Assurances » retiré du menu (demande utilisateur) */
+.side .brand .borg{display:none !important}
+
+
+/* Créer contrat : bulle d'aide des trois cartes (pont/pilotage.js) */
+#pontAideCarte{position:fixed;z-index:9000;left:0;top:0;width:min(340px, calc(100vw - 20px));box-sizing:border-box;
+  padding:12px 14px;background:var(--raised,#fff);color:var(--text,#2B2622);border:1px solid var(--border-strong,#BDB7AD);
+  border-radius:var(--r-md,10px);box-shadow:var(--sh-md,0 6px 20px rgba(0,0,0,.14));font:inherit;font-size:13px;line-height:1.45;
+  pointer-events:none;opacity:0;visibility:hidden;transform:translateY(-3px);transition:opacity .14s ease, transform .14s ease, visibility 0s linear .14s}
+#pontAideCarte.on{opacity:1;visibility:visible;transform:none;transition:opacity .14s ease, transform .14s ease}
+#pontAideCarte p{margin:0}
+#pontAideCarte p + p{margin-top:6px}
+#pontAideCarte b{color:var(--accent-text,#57253A);font-weight:600}
+[data-theme="dark"] #pontAideCarte b{color:#E5DAB4}
+[data-theme="dark"] #s2 > .g3 > .card::after{color:#E5DAB4;background:#332A1D;border-color:#4D4640}
+@media (hover: none){
+  #s2 > .g3 > .card{position:relative}
+  #s2 > .g3 > .card > .cbd > .row:first-child{padding-right:28px}
+  #s2 > .g3 > .card::after{content:"?";position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;
+    display:grid;place-items:center;font-size:13px;font-weight:700;line-height:1;color:var(--accent-text,#57253A);
+    background:var(--accent-sub,#F4EDF0);border:1px solid var(--border,#E6E1D8);pointer-events:none}
+}
+
+
+/* Contrôle de conformité contrat signé ↔ version validée (pont/enchainement.js) */
+.pont-cfz{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.pont-cf{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;line-height:16px;white-space:normal;border:1px solid transparent}
+.pont-cf.cf-vert{background:var(--ok-sub,#E8F3EC);color:var(--ok-text,#2E7D4F);border-color:#bcd9c6}
+.pont-cf.cf-rouge{background:var(--crit-sub,#FBEAE8);color:var(--crit-text,#A62F22);border-color:#efc3bd}
+.pont-cf.cf-orange{background:var(--warn-sub,#FBF1DE);color:var(--warn-text,#8F5D13);border-color:#ecd3a6}
+.pont-cf.cf-gris{background:var(--neutral-sub,#F8F6F2);color:var(--muted,#7A7269);border-color:var(--border,#E6E1D8)}
+.pont-cf-com{width:100%;font-size:11.5px;line-height:16px;color:var(--text,#2B2622);margin-top:2px}
+#sgBody tr[data-pont-cfet="attente"] .pill.p-vig, #sgBody tr[data-pont-cfet="analyse"] .pill.p-vig{display:none}
+.pont-cfb{display:flex;flex-direction:column;gap:6px;margin:0 0 14px}
+.pont-cfb-l{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #efc3bd;border-left:4px solid var(--crit,#C0392B);border-radius:var(--r-md,10px);background:var(--crit-sub,#FBEAE8);font-size:13px;line-height:18px;color:var(--text,#2B2622)}
+.pont-cfb-i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--crit,#C0392B);color:#fff;font-weight:700}
+.pont-cfb-t{flex:1;min-width:0}
+#pontConf{position:fixed;inset:0;z-index:9500;background:rgba(30,20,25,.45);display:flex;align-items:flex-start;justify-content:center;padding:4vh 16px;overflow:auto}
+.pont-cf-box{background:var(--surface,#fff);color:var(--text,#2B2622);border-radius:var(--r-lg,14px);box-shadow:var(--sh-md,0 10px 30px rgba(0,0,0,.2));width:min(1100px,100%);max-height:none}
+.pont-cf-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border,#E6E1D8)}
+.pont-cf-corps{padding:16px 20px 20px}
+.pont-cf-al{padding:10px 12px;border-radius:var(--r-md,10px);font-size:13.5px;line-height:19px;border:1px solid var(--border,#E6E1D8)}
+.pont-cf-al.rouge{background:var(--crit-sub,#FBEAE8);border-color:#efc3bd;color:var(--crit-text,#A62F22)}
+.pont-cf-al.orange{background:var(--warn-sub,#FBF1DE);border-color:#ecd3a6;color:var(--warn-text,#8F5D13)}
+.pont-cf-al.vert{background:var(--ok-sub,#E8F3EC);border-color:#bcd9c6;color:var(--ok-text,#2E7D4F)}
+.pont-cf-h{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted,#7A7269);margin:18px 0 8px}
+.pont-cf-res{margin:0;padding-left:20px;font-size:13px;line-height:20px}
+.pont-cf-res li{margin-bottom:4px}
+.pont-cf-res a{color:var(--accent-text,#57253A);text-decoration:none}
+.pont-cf-tag{display:inline-block;padding:0 7px;border-radius:999px;font-size:10.5px;font-weight:600;background:var(--neutral-sub,#F8F6F2);border:1px solid var(--border,#E6E1D8);color:var(--muted,#7A7269);vertical-align:1px}
+.pont-cf-tag.i1{background:var(--crit-sub,#FBEAE8);color:var(--crit-text,#A62F22);border-color:#efc3bd}
+.pont-cf-tag.i2{background:var(--warn-sub,#FBF1DE);color:var(--warn-text,#8F5D13);border-color:#ecd3a6}
+.pont-cf-ch{border:1px solid var(--border,#E6E1D8);border-radius:var(--r-md,10px);padding:12px;margin-bottom:10px;scroll-margin-top:20px}
+.pont-cf-cht{margin-bottom:8px;font-size:13px}
+.pont-cf-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pont-cf-lab{font-size:11px;font-weight:700;color:var(--muted,#7A7269);margin-bottom:4px;text-transform:uppercase;letter-spacing:.03em}
+.pont-cf-tx{font-size:13px;line-height:20px;padding:8px 10px;border-radius:8px;background:var(--sunken,#F8F6F2);white-space:pre-wrap}
+.pont-cf-tx mark.cf-sup{background:#f6c9c3;color:#7a1d14;text-decoration:line-through;border-radius:3px;padding:0 1px}
+.pont-cf-tx mark.cf-aj{background:#fbe39b;color:#5b4300;border-radius:3px;padding:0 1px}
+.pont-cf-ex{font-size:12.5px;color:var(--muted,#7A7269);margin-top:6px}
+.pont-cf-dec{margin-top:18px;padding:12px;border:1px solid var(--accent,#57253A);border-radius:var(--r-md,10px)}
+.pont-cf-dec.fait{border-color:var(--border,#E6E1D8);font-size:13px}
+.pont-cf-dec textarea{width:100%;box-sizing:border-box;font:inherit;font-size:13px;padding:8px;resize:vertical}
+.pont-cf-dec .pont-cf-h{margin-top:0}
+.pont-cf-hist{margin:0;padding-left:18px;font-size:12.5px;line-height:19px}
+@media (max-width: 760px){ .pont-cf-2{grid-template-columns:1fr} }
+[data-theme="dark"] .pont-cf-tx mark.cf-sup{background:#6b2a24;color:#ffd9d4}
+[data-theme="dark"] .pont-cf-tx mark.cf-aj{background:#5c4a12;color:#ffefb8}
+.pont-cf-complet{align-items:start}
+.pont-cf-doc{max-height:60vh;overflow:auto;font-size:12.5px;line-height:19px;padding:10px 12px;border:1px solid var(--border,#E6E1D8);border-radius:8px;background:var(--sunken,#F8F6F2)}
+.pont-cf-doc p{margin:0 0 6px}
+.pont-cf-doc p.pont-cf-art{margin-top:10px}
+.pont-cf-doc mark.cf-sup{background:#f6c9c3;color:#7a1d14;border-radius:3px}
+.pont-cf-doc mark.cf-aj{background:#fbe39b;color:#5b4300;border-radius:3px}
+[data-theme="dark"] .pont-cf-doc mark.cf-sup{background:#6b2a24;color:#ffd9d4}
+[data-theme="dark"] .pont-cf-doc mark.cf-aj{background:#5c4a12;color:#ffefb8}
+/* dépôt d'un contrat signé : le bouton d'origine est remplacé par la vérification signature/cachet */
+#sgBody tr.sgdep [data-sgok], #sgEnr{display:none !important}
+.pont-cf-av{border-style:dashed}
+.pont-cf-outils{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.pont-cf-doc.pont-cf-ifr{padding:0;overflow:hidden;background:#f1eeea}
+.pont-cf-doc.pont-cf-ifr iframe{display:block;width:100%;height:60vh;border:0}
+
+/* ===== Créer contrat : illustration en tête de chaque carte (le reste de la carte garde son style) ===== */
+#s2 > .g3 > .card{overflow:hidden;cursor:pointer;transform:translateY(var(--dy,0px));transition:box-shadow .28s ease, transform .28s ease}
+#s2 > .g3 > .card:hover{box-shadow:0 12px 26px rgba(60,18,34,.16);transform:translateY(calc(var(--dy,0px) - 3px))}
+#s2 > .g3 > .card > .pont-photo{position:relative;flex:none;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--border,#E6E1D8);background:var(--sunken,#F8F6F2)}
+#s2 > .g3 > .card > .pont-photo picture, #s2 > .g3 > .card > .pont-photo img{display:block;width:100%;height:100%}
+#s2 > .g3 > .card > .pont-photo img{object-fit:cover;object-position:center;transition:transform .45s ease}
+#s2 > .g3 > .card:hover > .pont-photo img{transform:scale(1.03)}
+#s2 > .g3 > .card > .cbd > .row:first-child{min-height:42px}
+#s2 > .g3 > .card > .cbd > p{min-height:60px}
+#s2 > .g3 > .card .pont-aide-q{display:none}
+@media (hover: none){
+  #s2 > .g3 > .card::after{display:none}
+  #s2 > .g3 > .card .pont-aide-q{display:grid;place-items:center;position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;
+    font:700 15px/1 inherit;color:var(--accent-text,#57253A);background:rgba(255,252,247,.94);border:1px solid var(--border,#E6E1D8);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+}
+@media (max-width: 1000px){
+  #s2 > .g3 > .card:hover{transform:none}
+  #s2 > .g3 > .card{transform:none}
+}
+
+/* ===== Créer contrat : escalier du dessin (photo entière à gauche) ===== */
+/* --ph : hauteur de la photo, calculée pour que les trois cartes tiennent dans la hauteur de l'écran ;
+   sa largeur en découle (16:9) : la photo est toujours entière, jamais rognée ni déformée */
+#s2 > .g3{grid-template-columns:minmax(0,1fr) !important;row-gap:12px !important;padding-bottom:0 !important;max-width:none !important;
+  --ph:clamp(150px, calc((100vh - 150px) / 3 - 10px), 290px)}
+#s2 > .g3 > .card:nth-child(n){grid-column:1 !important;grid-row:auto !important;--dy:0px;flex-direction:row;align-items:stretch;
+  width:min(100%, calc(var(--ph) * 16 / 9 + 430px));min-height:var(--ph)}
+#s2 > .g3 > .card:nth-child(1){justify-self:start}
+#s2 > .g3 > .card:nth-child(2){justify-self:center}
+#s2 > .g3 > .card:nth-child(3){justify-self:end}
+#s2 > .g3 > .card > .pont-photo{flex:none;aspect-ratio:auto;height:var(--ph);width:calc(var(--ph) * 16 / 9);border-bottom:0;border-right:1px solid var(--border,#E6E1D8)}
+#s2 > .g3 > .card > .cbd{min-width:0;padding:12px 16px}
+#s2 > .g3 > .card > .cbd > .row:first-child{min-height:0;margin-bottom:6px !important}
+#s2 > .g3 > .card > .cbd > p{min-height:0;margin-bottom:8px !important;font-size:14px !important;line-height:20px !important}
+#s2 > .g3 > .card .cti{font-size:17.5px !important;line-height:23px}
+@media (max-width: 1000px){
+  #s2 > .g3 > .card:nth-child(n){width:100%;justify-self:stretch;flex-direction:column;min-height:0}
+  #s2 > .g3 > .card > .pont-photo{width:100%;height:auto;aspect-ratio:16/9;border-right:0;border-bottom:1px solid var(--border,#E6E1D8)}
+}
+
+/* 2026-11-12 : titre de la page dans la barre du haut, plus grand (demande utilisateur) */
+.top .crumbs{font-size:16px;letter-spacing:.01em}
+.top .crumbs .cur{font-weight:600}
+
+/* 2026-11-12 : mot « Contrathèque » sous le logo du menu retiré (demande utilisateur) */
+.side .brand .bname{display:none !important}
+/* contrat corrigé « même présentation » */
+.pf-outils{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.pf-outils-msg{font-size:12px}
+#pontCorrVue{position:fixed;inset:0;z-index:9500;background:rgba(30,20,25,.45);display:flex;justify-content:center;align-items:flex-start;padding:3vh 16px}
+#pontCorrVue .pcv-box{background:var(--surface,#fff);border-radius:var(--r-lg,14px);width:min(1000px,100%);height:94vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--sh-md,0 10px 30px rgba(0,0,0,.2))}
+#pontCorrVue .pcv-top{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border,#E6E1D8)}
+#pontCorrVue iframe{flex:1;width:100%;border:0;background:#f1eeea}
+
+/* Administration — compte Microsoft de chaque utilisateur (pont/acces.js) */
+.pont-mail{margin-top:4px;display:flex;flex-direction:column;gap:3px}
+.pont-mail input{width:100%;max-width:170px;min-width:0;box-sizing:border-box;font:inherit;font-size:12px;color:inherit;background:var(--surface);border:1px solid var(--line,#ddd);border-radius:6px;padding:3px 6px}
+.pont-mail input:disabled{opacity:.7}
+.pont-attente{display:inline-block;align-self:flex-start;font-size:11px;font-weight:600;padding:1px 8px;border-radius:10px;background:#fff3cd;color:#7a5a00}
