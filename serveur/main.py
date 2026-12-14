@@ -1049,8 +1049,26 @@ class Serveur(ThreadingHTTPServer):
         super().handle_error(request, client_address)
 
 
+def preparer_base():
+    """Sur Azure : crée les tables manquantes d'Azure SQL au démarrage (sans rien effacer).
+    Réessaie toutes les 5 minutes tant que la Web App n'a pas reçu l'accès à la base."""
+    def essai():
+        while True:
+            try:
+                import base_sql
+                base_sql.creer()
+                print("🗄️  Base Azure SQL prête : " + ", ".join(f"{n} {c}" for n, c in base_sql.etat()[:6]) + "…")
+                return
+            except Exception as e:
+                print(f"⚠️  Base Azure SQL pas encore accessible ({type(e).__name__}: {str(e)[:200]}) — nouvel essai dans 5 min")
+                time.sleep(300)
+    threading.Thread(target=essai, daemon=True).start()
+
+
 def lancer_serveur():
     serveur = None
+    if SUR_AZURE and os.getenv("SQL_SERVEUR"):
+        preparer_base()
     # sur Azure, le port est imposé : pas d'essai d'un autre port
     for port in ([PORT] if SUR_AZURE else range(PORT, PORT + 20)):          # port occupé → on essaie le suivant
         try:
